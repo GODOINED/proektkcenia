@@ -242,6 +242,35 @@
       });
     });
 
+    // --- 3D tilt для карточек навыков ---
+    const skillCards = document.querySelectorAll('.skill-card');
+    skillCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; // позиция мыши от левого края
+        const y = e.clientY - rect.top;  // позиция мыши от верхнего края
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Вычисляем смещение от центра в диапазоне -0.5 .. 0.5
+        const deltaX = (x - centerX) / centerX;
+        const deltaY = (y - centerY) / centerY;
+        
+        // Максимальный угол наклона (в градусах)
+        const maxTilt = 15;
+        const rotateY = deltaX * maxTilt;
+        const rotateX = -deltaY * maxTilt; // инвертируем, чтобы наклон был естественным
+        
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+        card.style.transition = 'none'; // убираем transition во время движения мыши
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.5s ease'; // плавное возвращение
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
     // Canvas с частицами
     const canvas = document.getElementById('particlesCanvas');
     const ctx = canvas.getContext('2d');
