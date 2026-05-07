@@ -338,7 +338,6 @@ canvas {
   position: relative;
   overflow: hidden;
   transition: box-shadow 0.3s, border-color 0.3s;
-  /* убраны фиксированные повороты, теперь управляется JS */
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -346,14 +345,13 @@ canvas {
 .skill-card:hover {
   border-color: rgba(167,139,250,0.3);
   box-shadow: 0 30px 50px rgba(0,0,0,0.6), 0 0 15px rgba(167,139,250,0.2);
-  /* translateY будет добавлен в JS */
 }
 
 .skill-icon {
   font-size: 3rem;
   margin-bottom: 20px;
   position: relative;
-  transform: translateZ(20px); /* небольшой выступ для объёма */
+  transform: translateZ(20px);
 }
 
 .skill-title {
@@ -479,6 +477,7 @@ canvas {
   border: 1px solid var(--glass-border);
   transition: transform 0.3s;
   cursor: pointer;
+  position: relative;
 }
 
 .carousel-card:hover {
@@ -492,7 +491,26 @@ canvas {
   display: block;
 }
 
-/* Лайтбокс */
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: #fff;
+  padding: 16px 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.carousel-card:hover .carousel-caption {
+  opacity: 1;
+}
+
+/* Лайтбокс с анимацией */
 .lightbox {
   display: none;
   position: fixed;
@@ -504,6 +522,12 @@ canvas {
   z-index: 2000;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
 }
 
 .lightbox-content {
@@ -511,6 +535,12 @@ canvas {
   max-height: 90%;
   border-radius: 12px;
   box-shadow: 0 0 30px rgba(167,139,250,0.5);
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.lightbox.active .lightbox-content {
+  transform: scale(1);
 }
 
 .close-lightbox {
@@ -521,6 +551,7 @@ canvas {
   font-size: 3rem;
   cursor: pointer;
   transition: 0.3s;
+  z-index: 2001;
 }
 
 .close-lightbox:hover {

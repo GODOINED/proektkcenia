@@ -147,16 +147,16 @@
       <h2 class="section-title" data-aos="fade-up">Мои фотографии</h2>
       <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Любительская фотосъёмка</p>
       <div class="carousel" data-aos="fade-up" data-aos-delay="300">
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3439-6630-4038-b938-373434323039/IMG_20241022_102055_.jpg" alt="Фото 1" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3931-6338-4637-a461-326436383238/-5255977284185822455.jpg" alt="Фото 2" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild6231-3238-4736-a662-333164346438/-5339095312360403562.jpg" alt="Фото 3" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild6133-3135-4663-a465-653563366535/-5402568834440435233.jpg" alt="Фото 4" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3734-3835-4639-b133-646137363232/-5402568834440435234.jpg" alt="Фото 5" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3439-3562-4834-a363-356363383936/-5339095312360403569.jpg" alt="Фото 6" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3435-6330-4866-b561-633031333534/-5402568834440435215.jpg" alt="Фото 7" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3533-3736-4130-b137-666133363163/-5402568834440435216.jpg" alt="Фото 8" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3131-3639-4231-a262-353061373963/-5402568834440435218.jpg" alt="Фото 9" class="gallery-img"></div>
-        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3634-6137-4566-b761-613838393563/-5402568834440435220.jpg" alt="Фото 9" class="gallery-img"></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3439-6630-4038-b938-373434323039/IMG_20241022_102055_.jpg" alt="Фото 1" class="gallery-img"><div class="carousel-caption">Портретная фотосъемка</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3931-6338-4637-a461-326436383238/-5255977284185822455.jpg" alt="Фото 2" class="gallery-img"><div class="carousel-caption">Фотосъемка животного</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild6231-3238-4736-a662-333164346438/-5339095312360403562.jpg" alt="Фото 3" class="gallery-img"><div class="carousel-caption">Художественная фотосьемка</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild6133-3135-4663-a465-653563366535/-5402568834440435233.jpg" alt="Фото 4" class="gallery-img"><div class="carousel-caption">Фотосъемка с графити</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3734-3835-4639-b133-646137363232/-5402568834440435234.jpg" alt="Фото 5" class="gallery-img"><div class="carousel-caption">Фотосъемка с предметом</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3439-3562-4834-a363-356363383936/-5339095312360403569.jpg" alt="Фото 6" class="gallery-img"><div class="carousel-caption">Фотосъемка с графити</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3435-6330-4866-b561-633031333534/-5402568834440435215.jpg" alt="Фото 7" class="gallery-img"><div class="carousel-caption">Фотосъемка с графити</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3533-3736-4130-b137-666133363163/-5402568834440435216.jpg" alt="Фото 8" class="gallery-img"><div class="carousel-caption">Фотосъемка с графити</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3131-3639-4231-a262-353061373963/-5402568834440435218.jpg" alt="Фото 9" class="gallery-img"><div class="carousel-caption">Художественная фотосьемка</div></div>
+        <div class="carousel-card"><img src="https://static.tildacdn.pub/tild3634-6137-4566-b761-613838393563/-5402568834440435220.jpg" alt="Фото 10" class="gallery-img"><div class="carousel-caption">Художественная фотосьемка</div></div>
       </div>
     </div>
   </section>
@@ -221,15 +221,27 @@
     const closeLightbox = document.querySelector('.close-lightbox');
     document.querySelectorAll('.gallery-img').forEach(img => {
       img.addEventListener('click', () => {
-        lightbox.style.display = 'flex';
         lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+        // Небольшая задержка для срабатывания перехода
+        requestAnimationFrame(() => {
+          lightbox.classList.add('active');
+        });
       });
     });
-    closeLightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-    });
+    function hideLightbox() {
+      lightbox.classList.remove('active');
+      // Ждём завершения анимации перед скрытием
+      setTimeout(() => {
+        if (!lightbox.classList.contains('active')) {
+          lightbox.style.display = 'none';
+          lightboxImg.src = '';
+        }
+      }, 300);
+    }
+    closeLightbox.addEventListener('click', hideLightbox);
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.style.display = 'none';
+      if (e.target === lightbox) hideLightbox();
     });
 
     // Параллакс для кейсов
@@ -247,26 +259,20 @@
     skillCards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left; // позиция мыши от левого края
-        const y = e.clientY - rect.top;  // позиция мыши от верхнего края
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        
-        // Вычисляем смещение от центра в диапазоне -0.5 .. 0.5
         const deltaX = (x - centerX) / centerX;
         const deltaY = (y - centerY) / centerY;
-        
-        // Максимальный угол наклона (в градусах)
         const maxTilt = 15;
         const rotateY = deltaX * maxTilt;
-        const rotateX = -deltaY * maxTilt; // инвертируем, чтобы наклон был естественным
-        
+        const rotateX = -deltaY * maxTilt;
         card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
-        card.style.transition = 'none'; // убираем transition во время движения мыши
+        card.style.transition = 'transform 0.5s ease';
       });
-      
       card.addEventListener('mouseleave', () => {
-        card.style.transition = 'transform 0.5s ease'; // плавное возвращение
+        card.style.transition = 'transform 0.5s ease';
         card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
       });
     });
